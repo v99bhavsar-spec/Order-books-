@@ -704,7 +704,7 @@ function startData(){if(started)return;started=true;
   const enter=()=>{document.body.classList.toggle('sales',ROLE==='sales');document.body.classList.toggle('cust',ROLE==='customer');window.CUSTOMER=ROLE==='customer';if(ROLE==='sales'||ROLE==='customer')view('order');
     if(ROLE==='customer'){const p=prof()||{};parties=[{id:'me',name:p.name||'',town:p.town||'',phone:p.phone||''}];cart.party='me'}
     if(ROLE==='owner')startCustomers();$('gate').hidden=true;$('login').hidden=true;$('logout').hidden=false;say('');startData()};
-  const err=e=>e?.code==='auth'?'Wrong password. Forgot it? Type the recovery password.':'Could not reach Google. Check the internet. ['+String(e&&e.message||e).slice(0,160)+']';
+  const err=e=>e?.code==='auth'?'Wrong password. Forgot it? Type the recovery password.':'Could not reach Google. Check the internet. ['+String(e&&e.message||e).slice(0,160)+'] server:'+SCRIPT_URL.slice(-14,-5);
   $('logout').onclick=()=>{try{localStorage.removeItem('skn-key')}catch(e){}location.reload()};
   const go=async()=>{KEY=$('lpass').value.trim();$('lmsg').textContent='Checking…';$('lgo').disabled=true;try{ROLE=(await call({op:'ping'})).role;try{localStorage.setItem('skn-key',KEY)}catch(e){}enter()}catch(e){$('lmsg').textContent=err(e)}$('lgo').disabled=false};
   $('lgo').onclick=go;$('lpass').onkeydown=e=>{if(e.key==='Enter')go()};
