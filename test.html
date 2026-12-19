@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connection test</title>
+<style>body{font:16px system-ui;margin:16px;background:#fff;color:#111}button{font-size:18px;padding:12px 20px;background:#a8581f;color:#fff;border:0;border-radius:10px}pre{white-space:pre-wrap;word-break:break-word;background:#f3f0ea;padding:12px;border-radius:8px}</style></head><body>
+<h2>Connection test</h2><p>Dabaiye: <button id="b">Test chalao</button></p><pre id="o">...</pre>
+<script>
+const U="https://script.google.com/macros/s/AKfycbz4mQMkJhDCugB4x7PVtPodnXVbyqnrA-JYL1Hba-Ma9sc3gELcAhy7oeqPDGnIgsLRsA/exec";
+const o=document.getElementById('o');const log=t=>{o.textContent+=t+"\n"};
+async function t(name,f){try{const r=await f();log("OK  "+name+" -> "+r)}catch(e){log("FAIL "+name+" -> "+e.name+": "+e.message)}}
+document.getElementById('b').onclick=async()=>{o.textContent="Chal raha hai...\n"+navigator.userAgent+"\n\n";
+await t("1 GET",async()=>{const r=await fetch(U+"?t="+Date.now());return r.status+" "+(await r.text()).slice(0,80)});
+await t("2 POST text/plain",async()=>{const r=await fetch(U,{method:'POST',body:JSON.stringify({op:'devstatus',dev:'testtesttesttest1234'})});return r.status+" "+(await r.text()).slice(0,120)});
+await t("3 POST manual-redirect",async()=>{const r=await fetch(U,{method:'POST',redirect:'manual',body:'{"op":"devstatus","dev":"testtesttesttest1234"}'});return "type="+r.type+" status="+r.status});
+await t("4 POST no-cors",async()=>{const r=await fetch(U,{method:'POST',mode:'no-cors',body:'{"op":"devstatus","dev":"testtesttesttest1234"}'});return "type="+r.type});
+log("\nKhatam.")};
+</script></body></html>
