@@ -593,7 +593,7 @@ function render(){const cs=[...companies].sort((a,b)=>a.name.localeCompare(b.nam
 view('order');render();
 downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=el('a',{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 /* ---------- Google Sheet + Drive storage (Apps Script) ---------- */
-const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwv6BlhgqRKTseHdtArR2Jo2FjpItUTPKdXfQOlWa8kIriR16ivk-XpL4Rf8V5z4JZ99A/exec";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4mQMkJhDCugB4x7PVtPodnXVbyqnrA-JYL1Hba-Ma9sc3gELcAhy7oeqPDGnIgsLRsA/exec";
 let KEY='';try{KEY=localStorage.getItem('skn-key')||''}catch(e){}
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>'abcdefghijklmnopqrstuvwxyz0123456789'[b%36]).join('');
 let DEV='';try{DEV=localStorage.getItem('skn-dev')||''}catch(e){}
